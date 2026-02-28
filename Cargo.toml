@@ -1,0 +1,39 @@
+[workspace]
+members  = [".", "cli"]
+resolver = "2"
+
+[workspace.package]
+version     = "0.1.0"
+edition     = "2024"
+license     = "MIT"
+repository  = "https://github.com/example/docs.rs"
+keywords    = ["docs", "cms", "markdown", "search", "cli"]
+categories  = ["command-line-utilities", "development-tools"]
+
+[workspace.lints.clippy]
+multiple_crate_versions = "allow"
+
+[package]
+name        = "docs-lib"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+description = "Core library for the docs.rs documentation CMS. \
+               Structured query layer over plain Markdown + TOML frontmatter files. \
+               Search backend via search-rs (KrepEngine, ignore walker, mmap)."
+
+[dependencies]
+toml     = "0.8"
+serde    = { version = "1", features = ["derive"] }
+chrono   = { version = "0.4", features = ["serde"] }
+uuid     = { version = "1", features = ["v4"] }
+walkdir  = "2"
+anyhow   = "1"
+errors-lib = { git = "https://github.com/yonasBSD/errors.rs", package = "errors-lib" }
+snafu    = { version = "0.8", features = ["rust_1_65"] }
+miette   = { version = "7.6.0", features = ["fancy"] }
+
+# search-rs/lib provides KrepEngine + ignore walker + mmap.
+# Uncomment once repos are co-located:
+# search-lib = { path = "../../search-rs/lib" }

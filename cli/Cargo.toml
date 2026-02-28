@@ -1,0 +1,21 @@
+[package]
+name        = "docs-cli"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+description = "CLI for the docs.rs documentation CMS."
+
+[[bin]]
+name = "doc"
+path = "src/main.rs"
+
+[dependencies]
+docs-lib   = { path = ".." }
+errors-lib = { git = "https://github.com/yonasBSD/errors.rs", package = "errors-lib" }
+miette     = { version = "7.6.0", features = ["fancy"] }
+clap       = { version = "4", features = ["derive"] }
+colored    = "3.1"
+serde_json = "1"
+uuid       = { version = "1", features = ["v4"] }
+chrono     = "0.4"
